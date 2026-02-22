@@ -32,6 +32,9 @@ config :tasx, TasxWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :tasx, TasxCore.Mailer, adapter: Swoosh.Adapters.Local
 
+# Configures the database timezone
+config :elixir, :time_zone_database, Tz.TimeZoneDatabase
+
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
