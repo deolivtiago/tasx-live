@@ -32,6 +32,19 @@ config :tasx, TasxWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :tasx, TasxCore.Mailer, adapter: Swoosh.Adapters.Local
 
+config :tasx, :scopes,
+  user: [
+    default: true,
+    module: TasxCore.Access.Users.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :binary_id,
+    schema_table: :users,
+    test_data_fixture: TasxCore.Access.UsersFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 # Configures the database timezone
 config :elixir, :time_zone_database, Tz.TimeZoneDatabase
 
