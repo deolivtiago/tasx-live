@@ -1,12 +1,12 @@
-defmodule TasxCoreWeb do
+defmodule TasxWeb do
   @moduledoc """
   The entrypoint for defining your web interface, such
   as controllers, components, channels, and so on.
 
   This can be used in your application as:
 
-      use TasxCoreWeb, :controller
-      use TasxCoreWeb, :html
+      use TasxWeb, :controller
+      use TasxWeb, :html
 
   The definitions below will be executed for every controller,
   component, etc, so keep them short and clean, focused
@@ -40,7 +40,7 @@ defmodule TasxCoreWeb do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
 
-      use Gettext, backend: TasxCoreWeb.Gettext
+      use Gettext, backend: TasxWeb.Gettext
 
       import Plug.Conn
 
@@ -80,16 +80,16 @@ defmodule TasxCoreWeb do
   defp html_helpers do
     quote do
       # Translation
-      use Gettext, backend: TasxCoreWeb.Gettext
+      use Gettext, backend: TasxWeb.Gettext
 
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
-      import TasxCoreWeb.CoreComponents
+      import TasxWeb.CoreComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
-      alias TasxCoreWeb.Layouts
+      alias TasxWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())
@@ -99,9 +99,9 @@ defmodule TasxCoreWeb do
   def verified_routes do
     quote do
       use Phoenix.VerifiedRoutes,
-        endpoint: TasxCoreWeb.Endpoint,
-        router: TasxCoreWeb.Router,
-        statics: TasxCoreWeb.static_paths()
+        endpoint: TasxWeb.Endpoint,
+        router: TasxWeb.Router,
+        statics: TasxWeb.static_paths()
     end
   end
 

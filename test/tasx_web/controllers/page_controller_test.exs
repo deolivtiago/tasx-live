@@ -1,5 +1,5 @@
-defmodule TasxCoreWeb.PageControllerTest do
-  use TasxCoreWeb.ConnCase
+defmodule TasxWeb.PageControllerTest do
+  use TasxWeb.ConnCase
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")

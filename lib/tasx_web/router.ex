@@ -1,11 +1,11 @@
-defmodule TasxCoreWeb.Router do
-  use TasxCoreWeb, :router
+defmodule TasxWeb.Router do
+  use TasxWeb, :router
 
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
-    plug :put_root_layout, html: {TasxCoreWeb.Layouts, :root}
+    plug :put_root_layout, html: {TasxWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
   end
@@ -14,14 +14,14 @@ defmodule TasxCoreWeb.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/", TasxCoreWeb do
+  scope "/", TasxWeb do
     pipe_through :browser
 
     get "/", PageController, :home
   end
 
   # Other scopes may use custom stacks.
-  # scope "/api", TasxCoreWeb do
+  # scope "/api", TasxWeb do
   #   pipe_through :api
   # end
 
@@ -37,7 +37,7 @@ defmodule TasxCoreWeb.Router do
     scope "/dev" do
       pipe_through :browser
 
-      live_dashboard "/dashboard", metrics: TasxCoreWeb.Telemetry
+      live_dashboard "/dashboard", metrics: TasxWeb.Telemetry
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
   end

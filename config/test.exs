@@ -15,7 +15,7 @@ config :tasx, TasxCore.Repo,
 
 # We don't run a server during test. If one is required,
 # you can enable the server option below.
-config :tasx, TasxCoreWeb.Endpoint,
+config :tasx, TasxWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
   secret_key_base: "mCgPvDolO2cBoSvGSTXFLJQxJPd8gGcpbZZtaRadZX8k/8m+YDbBodD6Znb3qV5e",
   server: false

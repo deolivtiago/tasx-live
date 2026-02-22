@@ -1,4 +1,4 @@
-defmodule TasxCoreWeb.CoreComponents do
+defmodule TasxWeb.CoreComponents do
   @moduledoc """
   Provides core UI components.
 
@@ -27,7 +27,7 @@ defmodule TasxCoreWeb.CoreComponents do
 
   """
   use Phoenix.Component
-  use Gettext, backend: TasxCoreWeb.Gettext
+  use Gettext, backend: TasxWeb.Gettext
 
   alias Phoenix.LiveView.JS
 
@@ -483,9 +483,9 @@ defmodule TasxCoreWeb.CoreComponents do
     # with our gettext backend as first argument. Translations are
     # available in the errors.po file (as we use the "errors" domain).
     if count = opts[:count] do
-      Gettext.dngettext(TasxCoreWeb.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(TasxWeb.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(TasxCoreWeb.Gettext, "errors", msg, opts)
+      Gettext.dgettext(TasxWeb.Gettext, "errors", msg, opts)
     end
   end
 
